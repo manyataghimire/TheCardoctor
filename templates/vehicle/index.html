@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Doctor</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'fontawesome-free/css/all.min.css' %}">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <style media="screen">
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #0d5344 0%, #073d33 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      margin-top: 0;
+    }
+
+    .hero-section h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      animation: slideDown 0.8s ease;
+    }
+
+    .hero-section p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      opacity: 0.95;
+      animation: slideUp 0.8s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brand-carousel {
+      background: var(--light-second-background);
+      padding: 40px 20px;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .brand-carousel h3 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--light-color);
+      font-weight: 600;
+    }
+
+    .marquee-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      animation: scroll 20s linear infinite;
+    }
+
+    .marquee-item {
+      flex-shrink: 0;
+      background: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .marquee-item:hover {
+      transform: scale(1.05);
+    }
+
+    .marquee-item img {
+      height: 70px;
+      width: auto;
+      display: block;
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .container-features {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #f5f9f8 0%, #ffffff 100%);
+      margin: 40px 0;
+    }
+
+    .services-section h2 {
+      text-align: center;
+      font-size: 36px;
+      font-weight: 700;
+      color: #0d5344;
+      margin-bottom: 15px;
+    }
+
+    .services-section-subtitle {
+      text-align: center;
+      font-size: 16px;
+      color: #6c757d;
+      max-width: 600px;
+      margin: 0 auto 50px;
+      line-height: 1.6;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-item {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .service-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 32px rgba(13, 83, 68, 0.2);
+      border-color: #e8b923;
+    }
+
+    .service-image {
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(135deg, #0d5344 0%, #073d33 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .service-image-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0d5344 0%, #073d33 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .service-content {
+      padding: 30px;
+    }
+
+    .service-content h3 {
+      color: #0d5344;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .service-content h3 i {
+      color: #e8b923;
+      font-size: 24px;
+    }
+
+    .service-content p {
+      color: #666;
+      line-height: 1.6;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .services-section h2 {
+        font-size: 28px;
+      }
+
+      .services-grid {
+        gap: 20px;
+      }
+
+      .service-item {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body class="light">
+  {% include "vehicle/navbar.html" %}
+  
+  <!-- Hero Section -->
+  <div class="hero-section" style="margin-top: 65px;">
+    <h1>Welcome to Car Doctor</h1>
+    <p>Professional vehicle maintenance and repair services at your convenience</p>
+  </div>
+
+  <!-- Brand Carousel -->
+  <div class="brand-carousel">
+    <h3>Brands We Serve</h3>
+    <div class="marquee-container" style="animation: scroll 30s linear infinite;">
+      <div class="marquee-item">
+        <img src="{% static "images/ferrari.png" %}" alt="Ferrari" />
+      </div>
+      <div class="marquee-item">
+        <img src="{% static "images/ford.png" %}" alt="Ford" />
+      </div>
+      <div class="marquee-item">
+        <img src="{% static "images/lambo.png" %}" alt="Lamborghini" />
+      </div>
+      <div class="marquee-item">
+        <img src="{% static "images/mahindra.png" %}" alt="Mahindra" />
+      </div>
+      <div class="marquee-item">
+        <img src="{% static "images/tvs.png" %}" alt="TVS" />
+      </div>
+      <div class="marquee-item">
+        <img src="{% static "images/tata.png" %}" alt="Tata" />
+      </div>
+      <div class="marquee-item">
+        <img src="{% static "images/hero.png" %}" alt="Hero" />
+      </div>
+      <div class="marquee-item">
+        <img src="{% static "images/rolls.png" %}" alt="Rolls Royce" />
+      </div>
+      <div class="marquee-item">
+        <img src="{% static "images/suzuki.png" %}" alt="Suzuki" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <div class="services-section">
+    <h2><i class="fas fa-cog" style="color: #e8b923;"></i> Our Premium Services</h2>
+    <p class="services-section-subtitle">
+      We offer comprehensive vehicle maintenance and repair solutions with professional mechanics and top-quality service
+    </p>
+
+    <div class="services-grid">
+      <!-- Service 1: Maintenance -->
+      <div class="service-item">
+        <div class="service-image">
+          <div class="service-image-placeholder">
+            <i class="fas fa-tools"></i>
+          </div>
+        </div>
+        <div class="service-content">
+          <h3><i class="fas fa-wrench"></i> Regular Maintenance</h3>
+          <p>Keep your vehicle running smoothly with our comprehensive maintenance services including oil changes, filter replacements, and fluid checks.</p>
+        </div>
+      </div>
+
+      <!-- Service 2: Repairs -->
+      <div class="service-item">
+        <div class="service-image">
+          <div class="service-image-placeholder">
+            <i class="fas fa-hammer"></i>
+          </div>
+        </div>
+        <div class="service-content">
+          <h3><i class="fas fa-toolbox"></i> Expert Repairs</h3>
+          <p>From minor fixes to major repairs, our certified mechanics handle all vehicle issues with precision and expertise.</p>
+        </div>
+      </div>
+
+      <!-- Service 3: Diagnostics -->
+      <div class="service-item">
+        <div class="service-image">
+          <div class="service-image-placeholder">
+            <i class="fas fa-stethoscope"></i>
+          </div>
+        </div>
+        <div class="service-content">
+          <h3><i class="fas fa-heart"></i> Vehicle Diagnostics</h3>
+          <p>Advanced diagnostic services to identify and resolve vehicle issues quickly and efficiently using modern equipment.</p>
+        </div>
+      </div>
+
+      <!-- Service 4: Performance -->
+      <div class="service-item">
+        <div class="service-image">
+          <div class="service-image-placeholder">
+            <i class="fas fa-tachometer-alt"></i>
+          </div>
+        </div>
+        <div class="service-content">
+          <h3><i class="fas fa-bolt"></i> Performance Tuning</h3>
+          <p>Enhance your vehicle's performance with our specialized tuning and upgrade services for optimal driving experience.</p>
+        </div>
+      </div>
+
+      <!-- Service 5: Electrical -->
+      <div class="service-item">
+        <div class="service-image">
+          <div class="service-image-placeholder">
+            <i class="fas fa-plug"></i>
+          </div>
+        </div>
+        <div class="service-content">
+          <h3><i class="fas fa-car-battery"></i> Electrical Services</h3>
+          <p>Complete electrical system services including battery replacement, wiring, and electrical component repairs.</p>
+        </div>
+      </div>
+
+      <!-- Service 6: Inspection -->
+      <div class="service-item">
+        <div class="service-image">
+          <div class="service-image-placeholder">
+            <i class="fas fa-eye"></i>
+          </div>
+        </div>
+        <div class="service-content">
+          <h3><i class="fas fa-search"></i> Vehicle Inspection</h3>
+          <p>Thorough vehicle inspections to ensure safety, compliance, and optimal functioning of all major systems.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="container-features">
+    {% include "vehicle/customer_mechanic_cards.html" %}
+  </div>
+
+  <!-- Footer -->
+  <div style="margin-top: 40px;">
+    {% include "vehicle/footer.html" %}
+  </div>
+</body>
+
+</html>

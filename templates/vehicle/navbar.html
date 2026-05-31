@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+  <style type="text/css">
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .bs-example {
+      margin: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, #0d5344 0%, #073d33 100%) !important;
+      padding: 12px 25px !important;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(13, 83, 68, 0.3);
+    }
+
+    .navbar-brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: white !important;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .navbar-brand i {
+      font-size: 26px;
+    }
+
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+
+    .navbar-nav .nav-link {
+      color: rgba(255, 255, 255, 0.85) !important;
+      font-weight: 500;
+      margin: 0 12px;
+      position: relative;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: white !important;
+    }
+
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: white;
+      transition: width 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .navbar-nav .nav-link.active {
+      color: white !important;
+      border-bottom: 2px solid white;
+      padding-bottom: 8px;
+    }
+
+    .navbar-toggler {
+      border: none !important;
+      background: rgba(255, 255, 255, 0.2) !important;
+      padding: 8px 12px;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none !important;
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3e%3cpath fill='%23ffffff' d='M10.8 1.1H1.2c-.6 0-1 .4-1 1s.4 1 1 1h9.6c.6 0 1-.4 1-1s-.4-1-1-1zm0 3.8H1.2c-.6 0-1 .4-1 1s.4 1 1 1h9.6c.6 0 1-.4 1-1s-.4-1-1-1zm0 3.8H1.2c-.6 0-1 .4-1 1s.4 1 1 1h9.6c.6 0 1-.4 1-1s-.4-1-1-1z'/%3e%3c/svg%3e") !important;
+    }
+
+    .navbar-collapse {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      margin-top: 12px;
+      backdrop-filter: blur(10px);
+      padding: 15px 20px;
+    }
+
+    @media (max-width: 767px) {
+      .navbar {
+        padding: 10px 15px !important;
+      }
+
+      .navbar-brand {
+        font-size: 18px;
+      }
+
+      .navbar-nav .nav-link {
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+        margin: 5px 0;
+      }
+    }
+
+    /* Dropdown styling */
+    .dropdown-menu {
+      background: white;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      padding: 8px 0;
+    }
+
+    .dropdown-item {
+      color: #212529;
+      font-weight: 500;
+      padding: 12px 20px;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-item:hover {
+      background: #f8f9fe;
+      color: #5e72e4;
+      padding-left: 24px;
+    }
+
+    /* Accessibility improvements */
+    .navbar-nav .nav-link:focus {
+      outline: 2px solid white;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bs-example">
+    <nav class="navbar navbar-expand-md fixed-top">
+      <a href="/" class="navbar-brand">
+        <i class="fas fa-car"></i>
+        Car Doctor
+      </a>
+      <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+        <div class="navbar-nav">
+          <a href="/" class="nav-link active">
+            <i class="fas fa-home" style="margin-right: 8px;"></i>Home
+          </a>
+          <a href="/customerclick" class="nav-link">
+            <i class="fas fa-user-tie" style="margin-right: 8px;"></i>Customer
+          </a>
+          <a href="/mechanicsclick" class="nav-link">
+            <i class="fas fa-wrench" style="margin-right: 8px;"></i>Mechanics
+          </a>
+          <a href="/adminclick" class="nav-link">
+            <i class="fas fa-crown" style="margin-right: 8px;"></i>Admin
+          </a>
+        </div>
+
+        <div class="navbar-nav">
+          <a href="/aboutus" class="nav-link">
+            <i class="fas fa-info-circle" style="margin-right: 8px;"></i>About Us
+          </a>
+          <a href="/contactus" class="nav-link">
+            <i class="fas fa-envelope" style="margin-right: 8px;"></i>Contact
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</body>
+
+</html>

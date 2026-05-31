@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Contact Us - Car Doctor</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f8f9ff;
+    }
+
+    .contact-hero {
+      background: linear-gradient(135deg, #0d5344 0%, #073d33 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      margin-top: 65px;
+    }
+
+    .contact-hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      animation: slideDown 0.8s ease;
+    }
+
+    .contact-hero p {
+      font-size: 18px;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto;
+      animation: slideUp 0.8s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .contact-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .contact-info {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .contact-info:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    .contact-info i {
+      font-size: 40px;
+      color: #0d5344;
+      margin-bottom: 15px;
+    }
+
+    .contact-info h3 {
+      color: #333;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      color: #666;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .contact-info a {
+      color: #0d5344;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .form-container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      margin-bottom: 40px;
+    }
+
+    .form-container h2 {
+      color: #333;
+      font-size: 28px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .form-container h2 i {
+      color: #0d5344;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      background: #f8f9ff;
+      font-family: 'Roboto', sans-serif;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      color: #333;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #999;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #0d5344;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(13, 83, 68, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-button {
+      background: linear-gradient(135deg, #0d5344 0%, #073d33 100%);
+      color: white;
+      padding: 14px 40px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Roboto', sans-serif;
+      box-shadow: 0 4px 15px rgba(13, 83, 68, 0.4);
+      width: 100%;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(13, 83, 68, 0.6);
+    }
+
+    .submit-button:active {
+      transform: translateY(0);
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      border-left: 4px solid #28a745;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .success-message i {
+      font-size: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-hero {
+        padding: 60px 20px;
+      }
+
+      .contact-hero h1 {
+        font-size: 32px;
+      }
+
+      .contact-hero p {
+        font-size: 16px;
+      }
+
+      .form-container {
+        padding: 25px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% include "vehicle/navbar.html" %}
+
+  <!-- Hero Section -->
+  <div class="contact-hero">
+    <h1><i class="fas fa-envelope"></i> Get in Touch</h1>
+    <p>Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+  </div>
+
+  <!-- Contact Content -->
+  <div class="contact-content">
+    <!-- Contact Info Cards -->
+    <div class="contact-grid">
+      <div class="contact-info">
+        <i class="fas fa-phone"></i>
+        <h3>Phone</h3>
+        <p><a href="tel:+919572181024">+91 95721 81024</a></p>
+      </div>
+      <div class="contact-info">
+        <i class="fas fa-map-location-dot"></i>
+        <h3>Address</h3>
+        <p>Car Doctor Service Center<br>Nepal</p>
+      </div>
+      <div class="contact-info">
+        <i class="fas fa-envelope"></i>
+        <h3>Email</h3>
+        <p><a href="mailto:support@vehicleservice.com">support@vehicleservice.com</a></p>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="form-container">
+      <h2><i class="fas fa-comments"></i> Send us Your Feedback</h2>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="success-message">
+            <i class="fas fa-check-circle"></i>
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <!-- Form Fields from Django Form -->
+        {% if form %}
+          {% for field in form %}
+            {% if field.name != 'csrf_token' %}
+              <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                  <div style="color: #f5365c; font-size: 12px; margin-top: 6px;">
+                    {% for error in field.errors %}
+                      <i class="fas fa-times-circle"></i> {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+
+          <button type="submit" class="submit-button">
+            <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>
+            Send Message
+          </button>
+        {% else %}
+          <p style="text-align: center; color: #666;">Unable to load contact form.</p>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+
+  {% include "vehicle/footer.html" %}
+</body>
+
+</html>

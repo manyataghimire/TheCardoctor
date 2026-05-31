@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>About Us - Car Doctor</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f8f9ff;
+    }
+
+    .about-hero {
+      background: linear-gradient(135deg, #0d5344 0%, #073d33 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      margin-top: 65px;
+    }
+
+    .about-hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      animation: slideDown 0.8s ease;
+    }
+
+    .about-hero p {
+      font-size: 18px;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto;
+      animation: slideUp 0.8s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .about-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .about-card {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      border-left: 5px solid #0d5344;
+    }
+
+    .about-card h2 {
+      color: #333;
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .about-card h2 i {
+      color: #0d5344;
+      font-size: 32px;
+    }
+
+    .about-card p {
+      color: #666;
+      line-height: 1.8;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .feature-box {
+      background: linear-gradient(135deg, #0d534415 0%, #073d3315 100%);
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #0d534430;
+    }
+
+    .feature-box i {
+      font-size: 40px;
+      color: #0d5344;
+      margin-bottom: 15px;
+    }
+
+    .feature-box h3 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .feature-box p {
+      color: #666;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, #0d5344 0%, #073d33 100%);
+      color: white;
+      padding: 50px;
+      border-radius: 12px;
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .cta-section h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      margin-bottom: 25px;
+      opacity: 0.95;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: white;
+      color: #0d5344;
+      padding: 14px 40px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .about-hero {
+        padding: 60px 20px;
+      }
+
+      .about-hero h1 {
+        font-size: 32px;
+      }
+
+      .about-hero p {
+        font-size: 16px;
+      }
+
+      .about-card {
+        padding: 25px;
+      }
+
+      .about-card h2 {
+        font-size: 22px;
+      }
+
+      .cta-section {
+        padding: 30px 20px;
+      }
+
+      .cta-section h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% include "vehicle/navbar.html" %}
+
+  <!-- Hero Section -->
+  <div class="about-hero">
+    <h1><i class="fas fa-info-circle"></i> About Our Service</h1>
+    <p>A genuine solution to all your vehicle problems. Professional maintenance and repair services you can trust.</p>
+  </div>
+
+  <!-- Content Section -->
+  <div class="about-content">
+    <!-- Mission Card -->
+    <div class="about-card">
+      <h2>
+        <i class="fas fa-rocket"></i>
+        Our Mission
+      </h2>
+      <p>We are dedicated to providing the highest quality vehicle service and maintenance solutions. Our mission is to connect vehicle owners with trusted, professional mechanics who deliver exceptional service and value.</p>
+    </div>
+
+    <!-- Features Grid -->
+    <h3 style="text-align: center; font-size: 24px; margin: 40px 0 30px 0; color: #333;">
+      <i class="fas fa-star"></i> Why Choose Us
+    </h3>
+    <div class="features-grid">
+      <div class="feature-box">
+        <i class="fas fa-check-circle"></i>
+        <h3>Professional Mechanics</h3>
+        <p>Vetted and experienced mechanics across all vehicle types</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-clock"></i>
+        <h3>Quick Scheduling</h3>
+        <p>Easy online booking with flexible appointment times</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-shield-alt"></i>
+        <h3>Quality Guaranteed</h3>
+        <p>All services backed by warranty and quality guarantee</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-money-bill-wave"></i>
+        <h3>Transparent Pricing</h3>
+        <p>No hidden charges, clear upfront pricing</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-map-location-dot"></i>
+        <h3>Convenient Locations</h3>
+        <p>Multiple service centers across the country</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-headset"></i>
+        <h3>24/7 Support</h3>
+        <p>Always available to help with your vehicle needs</p>
+      </div>
+    </div>
+
+    <!-- Vision Card -->
+    <div class="about-card">
+      <h2>
+        <i class="fas fa-eye"></i>
+        Our Vision
+      </h2>
+      <p>To become the most trusted vehicle service platform in the country by delivering exceptional customer experiences, maintaining the highest service standards, and building a community of professional mechanics dedicated to automotive excellence.</p>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <h2>Ready to Experience Quality Service?</h2>
+      <p>Join thousands of satisfied customers who trust us with their vehicle care</p>
+      <a href="/" class="cta-button">
+        <i class="fas fa-arrow-right" style="margin-right: 8px;"></i>Get Started Today
+      </a>
+    </div>
+  </div>
+
+  <!-- Brand Carousel -->
+  <div style="background: var(--light-second-background); padding: 40px 20px; margin-top: 40px;">
+    <h3 style="text-align: center; margin-bottom: 30px; color: var(--light-color); font-weight: 600;">We Service All Major Brands</h3>
+    <div class="marquee-container" style="display: flex; align-items: center; justify-content: center; gap: 40px; animation: scroll 30s linear infinite; overflow: hidden;">
+      <div style="flex-shrink: 0; background: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+        <img src="{% static "images/ferrari.png" %}" alt="Ferrari" style="height: 70px; width: auto;">
+      </div>
+      <div style="flex-shrink: 0; background: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+        <img src="{% static "images/ford.png" %}" alt="Ford" style="height: 70px; width: auto;">
+      </div>
+      <div style="flex-shrink: 0; background: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+        <img src="{% static "images/lambo.png" %}" alt="Lamborghini" style="height: 70px; width: auto;">
+      </div>
+      <div style="flex-shrink: 0; background: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+        <img src="{% static "images/mahindra.png" %}" alt="Mahindra" style="height: 70px; width: auto;">
+      </div>
+    </div>
+  </div>
+
+  {% include "vehicle/footer.html" %}
+</body>
+
+</html>
